@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --color-detective-purple: #7B68EE;
+  --color-detective-purple-light: #9B82F3;
+  --color-detective-purple-dark: #5A4FCF;
+  --color-tech-blue: #4A90D9;
+  --color-tech-blue-light: #6BA5E7;
+  --color-sketch-bg: #FAF7F0;
+  --color-sketch-paper: #F5F0E8;
+  --color-sketch-ink: #2C2C2C;
+  --color-sketch-pencil: #6B6B6B;
+  --color-sketch-highlight: #FFE082;
+  --color-sketch-success: #81C784;
+  --color-sketch-error: #E57373;
+
+  --font-family-hand: "Comic Sans MS", "Chalkboard SE", "Marker Felt", sans-serif;
+  --font-family-hand-cn: "ZCOOL KuaiLe", "Comic Sans MS", cursive;
+
+  --radius-sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-sketch-sm: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  --radius-sketch-lg: 25px 200px 25px 200px / 200px 25px 200px 25px;
+
+  --shadow-sketch: 3px 3px 0px 0px rgba(44,44,44,0.15);
+  --shadow-sketch-hover: 5px 5px 0px 0px rgba(44,44,44,0.2);
+  --shadow-sketch-active: 1px 1px 0px 0px rgba(44,44,44,0.15);
+}
+
+/* 手绘风格基础样式 */
+body {
+  font-family: 'ZCOOL KuaiLe', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+  background-color: #FAF7F0;
+  background-image: 
+    radial-gradient(#E8E0D0 1px, transparent 1px),
+    radial-gradient(#E8E0D0 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  color: #2C2C2C;
+  overflow-x: hidden;
+}
+
+/* 手绘边框效果 */
+.sketch-border {
+  border: 2.5px solid #2C2C2C;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+.sketch-border-light {
+  border: 2px solid #6B6B6B;
+  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+}
+
+.sketch-card {
+  background: #FFFFFF;
+  border: 2.5px solid #2C2C2C;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 3px 3px 0px 0px rgba(44,44,44,0.15);
+  transition: all 0.2s ease;
+}
+
+.sketch-card:hover {
+  box-shadow: 5px 5px 0px 0px rgba(44,44,44,0.2);
+  transform: translateY(-2px) rotate(0.5deg);
+}
+
+.sketch-card:active {
+  box-shadow: 1px 1px 0px 0px rgba(44,44,44,0.15);
+  transform: translateY(0) rotate(0deg);
+}
+
+.sketch-btn {
+  background: #7B68EE;
+  color: white;
+  border: 2.5px solid #2C2C2C;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 3px 3px 0px 0px rgba(44,44,44,0.2);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sketch-btn:hover {
+  background: #6B5CE7;
+  box-shadow: 4px 4px 0px 0px rgba(44,44,44,0.25);
+  transform: translateY(-1px) rotate(-0.5deg);
+}
+
+.sketch-btn:active {
+  box-shadow: 1px 1px 0px 0px rgba(44,44,44,0.15);
+  transform: translateY(1px) rotate(0deg);
+}
+
+.sketch-btn-success {
+  background: #81C784;
+}
+
+.sketch-btn-success:hover {
+  background: #66BB6A;
+}
+
+.sketch-btn-secondary {
+  background: #FFE082;
+  color: #2C2C2C;
+}
+
+.sketch-btn-secondary:hover {
+  background: #FFD54F;
+}
+
+/* 对话框手绘风格 */
+.sketch-dialog {
+  background: #FFFFFF;
+  border: 2.5px solid #2C2C2C;
+  border-radius: 20px 20px 20px 5px;
+  box-shadow: 3px 3px 0px 0px rgba(44,44,44,0.12);
+  position: relative;
+}
+
+.sketch-dialog::before {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 12px solid #2C2C2C;
+}
+
+.sketch-dialog::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 22px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #FFFFFF;
+}
+
+/* 手绘输入框 */
+.sketch-input {
+  background: #FAF7F0;
+  border: 2px solid #6B6B6B;
+  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  padding: 8px 16px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.sketch-input:focus {
+  border-color: #7B68EE;
+  box-shadow: 0 0 0 3px rgba(123, 104, 238, 0.2);
+}
+
+/* 选中状态 */
+.sketch-selected {
+  border-color: #7B68EE !important;
+  box-shadow: 0 0 0 3px rgba(123, 104, 238, 0.3), 3px 3px 0px 0px rgba(123, 104, 238, 0.2) !important;
+  transform: scale(1.02) rotate(-0.5deg);
+}
+
+/* 涂鸦动画线 */
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.draw-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 1s ease forwards;
+}
+
+/* 墨水扩散效果 */
+@keyframes inkSpread {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ink-spread {
+  animation: inkSpread 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 摇晃效果（错误时） */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  40% { transform: translateX(6px) rotate(2deg); }
+  60% { transform: translateX(-4px) rotate(-1deg); }
+  80% { transform: translateX(4px) rotate(1deg); }
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* 纸张纹理 */
+.paper-texture {
+  background-color: #FAF7F0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
